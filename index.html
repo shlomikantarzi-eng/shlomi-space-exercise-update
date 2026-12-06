@@ -371,6 +371,7 @@ function advise(e, it, u){
     if (!u.lab) return {up:true, w:0, txt:"הגעת לקצה העליון בכל הסטים. להאט את הירידה ל-3 שניות, או להוסיף משקל קטן."};
     return {up:true, w:w+u.inc, txt:"להעלות ל-<b>"+fmtW(w+u.inc)+" "+u.lab+"</b> (+"+u.txt+"), ולהתחיל מ-"+r[0]+" חזרות."};
   }
+  if (atW.length < it.sets && reps.every(x => x >= r[1])) return {up:false, w, txt:"להישאר על "+(u.lab?"<b>"+fmtW(w)+" "+u.lab+"</b>":"משקל הגוף")+" ולעשות בו את כל "+it.sets+" הסטים. כשמגיעים ל-"+r[1]+" חזרות בכולם, מעלים."};
   if (reps.some(x => x < r[0])) return {up:false, w, txt:"להישאר על "+(u.lab?"<b>"+fmtW(w)+" "+u.lab+"</b>":"משקל הגוף")+" עד שמגיעים ל-"+r[0]+" חזרות בכל הסטים. אם שוב חסר הרבה, להוריד "+(u.lab?u.txt:"קצת")+"."};
   return {up:false, w, txt:"להישאר על "+(u.lab?"<b>"+fmtW(w)+" "+u.lab+"</b>":"משקל הגוף")+" ולהוסיף חזרה בכל סט, עד "+r[1]+"."};
 }
@@ -482,6 +483,7 @@ function renderDay(){
   }
   h += '</div></div>';
 
+  if (sidOf(state.week,state.dow) > sidOf(TODAY.week, NOW.getDay()) && p.kind!=="walk") h += '<div class="note"><b>תצוגה מקדימה של אימון עתידי.</b> ההמלצות מבוססות על האימון האחרון שתיעדת, ומתעדכנות אחרי כל אימון.</div>';
   if (TODAY.before && state.week===1) h += '<div class="note accent">התוכנית מתחילה ב-<b>'+fmt(startDate())+'</b>, בעוד '+TODAY.daysLeft+' ימים. מוצג שבוע 1 לתצוגה מקדימה.</div>';
   if (deload) h += '<div class="note warm"><b>שבוע הקלה.</b> אותם תרגילים כמו בבלוק שהסתיים, 2 סטים בכל תרגיל, בערך 75% מהמשקל. המטרה היא לתת לגוף להתאושש לפני הבלוק הבא. את תוספות הבית אפשר לדלג.</div>';
   if (!deload && (state.week===b.w[0] || state.week===b.w[0]+1) && p.kind==="gym") {
